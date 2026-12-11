@@ -84,6 +84,7 @@ subsystem in the right-hand column, read that record **first**.
 | The per-IP rate limiter is best-effort **by design** — don't "fix" it with a dependency | [ADR-0004](docs/adr/0004-cost-and-abuse-guards.md) | the guards in `api/index.py` |
 | Never `h-screen` for the shell (use `100dvh`); `pb-safe` needs `viewport-fit=cover` | [ADR-0005](docs/adr/0005-mobile-viewport-and-safe-areas.md) | app shell, footer padding, viewport meta |
 | The transcript must **not** be a live region; reduced motion needs CSS *and* JS | [ADR-0006](docs/adr/0006-accessibility-live-region-and-reduced-motion.md) | transcript, typewriter, any animation |
+| System font; text is `ink`/`muted`, never Tailwind grays; focus is a 2px ink ring, never mauve | [ADR-0007](docs/adr/0007-oranjgrade-house-style.md) | type, text colour, focus styles |
 
 When a decision costs a debugging session or a design discussion, write it up as
 a new ADR (copy `docs/adr/TEMPLATE.md`) and add a tripwire row here. Keep this

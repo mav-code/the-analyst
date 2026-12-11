@@ -1,6 +1,6 @@
 # ADR-0001: Four-step colour palette with ±1 adjacency
 
-- **Status:** Accepted
+- **Status:** Accepted (the accent's focus-ring role is superseded by [ADR-0007](0007-oranjgrade-house-style.md))
 - **Decided:** 2026-06-01 (`2d3c5f1`)
 - **Recorded:** 2026-09-08 — written retroactively from CLAUDE.md
 - **Applies to:** `frontend/components/ChatInterface.tsx`, `frontend/app/globals.css`, any new surface or generated asset
@@ -25,7 +25,7 @@ apart.**
 | 2 | `#EDA551` | Header, user bubbles, user avatar (warm amber) |
 | 3 | `#F9D074` | Message area, send button (warm yellow) |
 | 4 | `#F8F0E4` | AI bubbles, input footer, textarea (warm cream) |
-| Accent | `#E2C3DA` | Focus rings, decorative borders (dusty mauve) |
+| Accent | `#E2C3DA` | Decorative borders (dusty mauve). No longer a focus ring: see ADR-0007 |
 
 Contact graph — consult before adding a surface:
 

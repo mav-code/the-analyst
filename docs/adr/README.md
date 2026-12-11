@@ -17,6 +17,7 @@ subsystem. `CLAUDE.md` keeps a one-line tripwire per record pointing here.
 | [0004](0004-cost-and-abuse-guards.md) | History/message/rate guards; the limiter is best-effort by design | `api/index.py` guards, anything about rate limiting |
 | [0005](0005-mobile-viewport-and-safe-areas.md) | `100dvh` not `h-screen`; `pb-safe` requires `viewport-fit=cover` | the app shell, footer padding, viewport meta |
 | [0006](0006-accessibility-live-region-and-reduced-motion.md) | Announce completed replies only; reduced motion in CSS *and* JS | the transcript, typewriter, any animation |
+| [0007](0007-oranjgrade-house-style.md) | System font; `ink`/`muted` text, no grays; 2px ink focus ring, never mauve | type, text colour, focus styles |
 
 ## Writing a new one
 

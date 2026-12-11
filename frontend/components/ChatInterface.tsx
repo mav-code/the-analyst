@@ -41,7 +41,11 @@ const WELCOME: Message = { role: 'assistant', content: greeting(1) }
  *   Step 2  #EDA551  warm amber         header, user bubbles, all avatars
  *   Step 3  #F9D074  warm yellow        message area, send button
  *   Step 4  #F8F0E4  warm cream         AI bubbles, input footer, textarea
- *   Accent  #E2C3DA  dusty mauve        decorative borders and focus rings
+ *   Accent  #E2C3DA  dusty mauve        decorative only: case-notes border, typing dots
+ *
+ * Text is not a surface: body copy is `ink` (#1A1208), small print `muted`
+ * (#4A3520). Focus is a 2px ink outline, set globally in globals.css. The
+ * mauve is never a focus ring: it is 1.42:1 on cream. See ADR-0007.
  *
  * Contact graph (all ±1):
  *   page bg (1) ↔ header (2) ↔ message area (3) ↔ AI bubbles (4)
@@ -134,16 +138,16 @@ function DisclaimerModal({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-label="What this app is, and is not"
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#F8F0E4] border-2 border-black rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto px-6 py-5 text-sm leading-relaxed text-gray-800"
+        className="bg-[#F8F0E4] border-2 border-black rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto px-6 py-5 text-sm leading-relaxed text-ink"
       >
         <div className="flex items-start justify-between gap-4 mb-3">
-          <h2 className="font-bold text-gray-900 text-base">
+          <h2 className="font-bold text-ink text-base">
             It's just for fun folks
           </h2>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex-none w-7 h-7 rounded-full text-gray-900 font-bold leading-none"
+            className="flex-none w-7 h-7 rounded-full text-ink font-bold leading-none"
           >
             ×
           </button>
@@ -176,7 +180,7 @@ function DisclaimerModal({ onClose }: { onClose: () => void }) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black bg-[#F9D074] hover:bg-[#EDA551] px-3 py-1.5 text-xs text-gray-900 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-black bg-[#F9D074] hover:bg-[#EDA551] px-3 py-1.5 text-xs text-ink transition-colors"
               >
                 {/* Deliberate <img>: a 16px third-party favicon endpoint.
                     next/image would need remotePatterns for it and optimize
@@ -475,8 +479,8 @@ export default function ChatInterface() {
             className="relative w-10 h-10 rounded-full bg-[#F8F0E4] border-[3px] border-black flex-shrink-0 overflow-visible"
           />
           <div className="min-w-0">
-            <h1 className="text-gray-900 font-bold text-lg leading-none">The Analyst</h1>
-            <p className="text-gray-900 text-xs mt-0.5 opacity-60">Come in, my dear boy.</p>
+            <h1 className="text-ink font-bold text-lg leading-none">The Analyst</h1>
+            <p className="text-muted text-xs mt-0.5">Come in, my dear boy.</p>
           </div>
           <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
             {/* Decorative: the adjacent text already states the status. */}
@@ -485,7 +489,7 @@ export default function ChatInterface() {
               status === 'offline'  ? 'bg-red-600' :
                                       'bg-gray-400 animate-pulse'
             }`} />
-            <span className="text-gray-900 text-xs opacity-60">
+            <span className="text-muted text-xs">
               {status === 'online' ? 'Online' : status === 'offline' ? 'Offline' : 'Checking…'}
             </span>
           </div>
@@ -521,8 +525,8 @@ export default function ChatInterface() {
               <div
                 className={`max-w-[75%] px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap border border-black ${
                   msg.role === 'user'
-                    ? 'bg-[#EDA551] text-gray-900 rounded-2xl rounded-br-sm'
-                    : 'bg-[#F8F0E4] text-gray-800 rounded-2xl rounded-bl-sm'
+                    ? 'bg-[#EDA551] text-ink rounded-2xl rounded-br-sm'
+                    : 'bg-[#F8F0E4] text-ink rounded-2xl rounded-bl-sm'
                 }`}
                 style={{ wordBreak: 'break-word' }}
               >
@@ -544,7 +548,7 @@ export default function ChatInterface() {
             <button
               onClick={fetchNotes}
               disabled={notesLoading}
-              className="block mx-auto text-xs italic text-gray-700 opacity-40 hover:opacity-90 transition-opacity duration-300 disabled:opacity-60"
+              className="block mx-auto text-xs italic text-muted opacity-40 hover:opacity-90 transition-opacity duration-300 disabled:opacity-60"
             >
               {notesLoading
                 ? '…deciphering ze handwriting…'
@@ -558,10 +562,10 @@ export default function ChatInterface() {
               area (step 3) — ±1 adjacency holds; mauve is the decorative accent. */}
           {notes && (
             <div className="max-w-[85%] mx-auto bg-[#F8F0E4] border-2 border-[#E2C3DA] rounded-sm px-5 py-4 shadow-md -rotate-1">
-              <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-2">
+              <p className="text-[10px] uppercase tracking-widest text-muted mb-2">
                 Private — not for ze patient
               </p>
-              <div className="text-sm leading-relaxed text-gray-800 whitespace-pre-wrap font-serif">
+              <div className="text-sm leading-relaxed text-ink whitespace-pre-wrap font-serif">
                 {renderContent(notes)}
               </div>
             </div>
@@ -599,7 +603,7 @@ export default function ChatInterface() {
               // — it is kept as cheap insurance against a future min-width or
               // a longer non-wrapping child. It is NOT what fixed the
               // off-screen send button; see `.app-viewport` in globals.css.
-              className="flex-1 min-w-0 resize-none rounded-xl border border-black bg-[#F8F0E4] text-gray-800 placeholder-gray-500 text-sm leading-relaxed px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#E2C3DA] focus:border-[#E2C3DA] disabled:opacity-50 disabled:cursor-not-allowed transition-shadow"
+              className="flex-1 min-w-0 resize-none rounded-xl border border-black bg-[#F8F0E4] text-ink placeholder-muted text-sm leading-relaxed px-4 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed transition-shadow"
               style={{ maxHeight: 160 }}
             />
             {/* Send button: step 3 (#F9D074) — one step back from footer (step 4).
@@ -608,23 +612,23 @@ export default function ChatInterface() {
               onClick={send}
               disabled={!input.trim() || busy || ended}
               aria-label="Send message"
-              className="flex-none w-10 h-10 rounded-xl bg-[#F9D074] text-gray-900 border border-black hover:bg-[#EDA551] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 flex items-center justify-center text-lg font-bold"
+              className="flex-none w-10 h-10 rounded-xl bg-[#F9D074] text-ink border border-black hover:bg-[#EDA551] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 flex items-center justify-center text-lg font-bold"
             >
               ↑
             </button>
           </div>
           {ended && (
-            <p className="text-center text-gray-700 text-xs mt-2 font-medium">
+            <p className="text-center text-muted text-xs mt-2 font-medium">
               Session concluded. Ze office reopens tomorrow.
             </p>
           )}
           {/* Two unrelated utilities, visually separated so first-time
               visitors don't parse them as one sentence: disclaimer hugs the
               left edge, the shredder hugs the right. */}
-          <div className="flex items-baseline justify-between gap-6 mt-2 text-xs text-gray-500">
+          <div className="flex items-baseline justify-between gap-6 mt-2 text-xs text-muted">
             <button
               onClick={() => setShowDisclaimer(true)}
-              className="text-left underline decoration-dotted hover:text-gray-800 transition-colors"
+              className="text-left underline decoration-dotted hover:text-ink transition-colors"
             >
               This is not a real attempt at mental health care, let alone a replacement
               for professional health care.
@@ -632,7 +636,7 @@ export default function ChatInterface() {
             {(messages.length > 1 || sessionCount > 1) && (
               <button
                 onClick={burnFile}
-                className="flex-none underline decoration-dotted hover:text-gray-800 transition-colors"
+                className="flex-none underline decoration-dotted hover:text-ink transition-colors"
               >
                 burn my file 🔥
               </button>

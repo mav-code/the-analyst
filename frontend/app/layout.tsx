@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'] })
 
 // Absolute URLs are required for social-card images. Vercel injects VERCEL_URL
 // per deployment; NEXT_PUBLIC_SITE_URL overrides it once there's a real domain.
@@ -49,8 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       {/* Background is repeated on <body> so rubber-band overscroll on iOS
-          reveals the page colour rather than a white gap. */}
-      <body className={`${inter.className} bg-[#D45F2A]`}>{children}</body>
+          reveals the page colour rather than a white gap. Type is the system
+          UI stack (tailwind.config.ts), so there is no webfont to load. */}
+      <body className="font-sans text-ink bg-[#D45F2A]">{children}</body>
     </html>
   )
 }
